@@ -256,6 +256,19 @@ class MoultiDisplay(Display):
 	def flush(self) -> None:
 		pass
 
+	def fileno(self) -> int:
+		"""
+		Return the original standard error file descriptor for interfaces such as faulthandler that cannot use write().
+		"""
+		if sys.__stderr__ is None:
+			raise OSError('original standard error is unavailable')
+		return sys.__stderr__.fileno()
+
+	@property
+	def closed(self) -> bool:
+		"""Report whether the original standard error stream is closed."""
+		return sys.__stderr__ is None or sys.__stderr__.closed
+
 	def close(self) -> None:
 		pass
 

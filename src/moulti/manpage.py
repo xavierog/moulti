@@ -1,9 +1,10 @@
 import re
 import subprocess
 import sys
+from collections.abc import Generator
 from io import StringIO
 from os import environ, getpid
-from typing import Any, Generator
+from typing import Any
 
 from rich.text import Text
 

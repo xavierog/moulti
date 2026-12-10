@@ -6,13 +6,14 @@ import selectors
 import subprocess
 import sys
 import time
+from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from queue import Queue
 from shutil import which
 from socket import socket as Socket
 from threading import Lock, get_ident
 from time import localtime, strftime, time_ns
-from typing import Any, Callable, Iterator, cast
+from typing import Any, cast
 
 from rich.markup import MarkupError, escape
 from rich.text import Text

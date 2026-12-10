@@ -1,8 +1,8 @@
 import os
+from collections.abc import Callable
 from queue import Empty, Queue
 from selectors import EVENT_READ, EVENT_WRITE, DefaultSelector
 from socket import socket as Socket
-from typing import Callable
 
 from .helpers import abridge_dict, clean_selector
 from .protocol import (

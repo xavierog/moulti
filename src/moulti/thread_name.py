@@ -3,11 +3,12 @@ Provide helpers to assign human-friendly names to system threads.
 """
 
 import sys
+from collections.abc import Callable
 from ctypes import CDLL, c_char_p, c_void_p
 from ctypes.util import find_library
 from functools import cache, wraps
 from threading import current_thread
-from typing import Any, Callable
+from typing import Any
 
 from .environ import env
 from .helpers import abridge_string

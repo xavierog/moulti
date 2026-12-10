@@ -6,11 +6,12 @@ import re
 import sys
 import uuid
 from collections import deque
+from collections.abc import Callable
 from json.decoder import JSONDecodeError
 from socket import AF_UNIX, SOCK_STREAM, send_fds
 from socket import recv_fds as socket_recv_fds
 from socket import socket as Socket
-from typing import Any, Callable
+from typing import Any
 
 Message = dict[str, Any]
 FDs = list[int]

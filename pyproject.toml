@@ -130,6 +130,14 @@ version = { attr = "moulti.__version__" }
 
 [tool.ruff]
 line-length = 120
+lint.ignore = [
+	"B009",   # getattr-with-constant
+	"BLE001", # catch-exception-or-base-exception
+	"RUF012", # mutable-class-default
+	"S110",   # try-except-pass
+	"SIM102", # collapsible-if
+	"SIM103", # needless-bool
+]
 
 [tool.mypy]
 python_version = "3.10"

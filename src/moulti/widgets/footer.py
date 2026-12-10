@@ -55,4 +55,4 @@ Footer {
 	FooterKey:light {%s
 	}
 }
-""" % (FOOTER_KEY_CSS, FOOTER_KEY_CSS)
+""" % (FOOTER_KEY_CSS, FOOTER_KEY_CSS) # noqa: UP031

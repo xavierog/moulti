@@ -199,7 +199,7 @@ def read_tlv_data_from_socket(socket: Socket, max_fds: int = 1) -> tuple[str, by
 		preamble = read_fixed_amount_from_socket(socket, PREAMBLE_FIXED_LENGTH)
 	except MoultiConnectionClosedException as mcce:
 		mcce.anomaly = mcce.expected_bytes != PREAMBLE_FIXED_LENGTH
-		raise mcce
+		raise
 	data_type, data_length = parse_preamble(preamble)
 	return data_type, read_fixed_amount_from_socket(socket, data_length), file_descriptors
 

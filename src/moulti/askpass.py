@@ -92,7 +92,7 @@ def main() -> None:
 	except NoAnswerException:
 		sys.exit(1)
 	except KeyboardInterrupt:
-		print('')
+		print()
 		sys.exit(10)
 	except Exception:
 		sys.exit(15)

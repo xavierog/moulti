@@ -7,21 +7,23 @@ jobs:
   netbsdchecks:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: NetBSD
       uses: vmactions/netbsd-vm@v1
       with:
+        release: "11"
         usesh: true
         prepare: |
           PKG_PATH="http://cdn.NetBSD.org/pub/pkgsrc/packages/NetBSD/$(uname -p)/$(uname -r|cut -f '1 2' -d.|cut -f 1 -d_)/All"
           export PKG_PATH
-          /usr/sbin/pkg_add py311-pip
+          /usr/sbin/pkg_add py314-pip
           /usr/sbin/pkg_add git-base
+          /usr/sbin/pkg_add rust
         run: |
           set -e
-          python3.11 --version
-          pip-3.11 --version || pip3.11 --version || pip --version
-          python3.11 -m venv .venv
+          python3.14 --version
+          pip-3.14 --version || pip3.14 --version || pip --version
+          python3.14 -m venv .venv
           . .venv/bin/activate
           pip install --upgrade pip
           pip install -e .[bsd-ci]

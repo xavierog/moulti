@@ -1,12 +1,14 @@
 import re
-import sys
 import subprocess
-from os import getpid
+import sys
 from io import StringIO
+from os import getpid
 from typing import Any, Generator
-from unidiff import PatchSet # type: ignore
-from .pipeline import pipeline
+
+from unidiff import PatchSet  # type: ignore
+
 from .environ import env
+from .pipeline import pipeline
 
 ANSI_GREEN = '\x1b[0;32m' # ANSI green bold is hard to read on light backgrounds
 ANSI_RED_BOLD = '\x1b[1;31m'

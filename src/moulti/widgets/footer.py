@@ -1,6 +1,7 @@
 from textual.app import ComposeResult
 from textual.widgets import Footer as TextualFooter
 
+
 class Footer(TextualFooter):
 	"""
 	Override the (black) Footer class so it looks like the (blue) ClassicFooter.

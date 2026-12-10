@@ -8,8 +8,10 @@ from ctypes.util import find_library
 from functools import cache, wraps
 from threading import current_thread
 from typing import Any, Callable
+
 from .environ import env
 from .helpers import abridge_string
+
 
 def thread_name_max_len() -> int:
 	"""

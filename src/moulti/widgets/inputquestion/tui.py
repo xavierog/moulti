@@ -1,7 +1,10 @@
 from typing import Any
+
 from textual.app import ComposeResult
 from textual.widgets import Input
+
 from ..abstractquestion.tui import AbstractQuestion
+
 
 class InputQuestion(AbstractQuestion):
 	"""

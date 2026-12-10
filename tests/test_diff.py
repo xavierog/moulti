@@ -1,5 +1,7 @@
 from shutil import which
+
 from .common import moulti_test
+
 assert moulti_test
 
 COMMAND = ['diff.bash']

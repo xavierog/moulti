@@ -4,6 +4,7 @@ This file can be used to run instructions early, before the interpreter tries to
 # PYTHON_ARGCOMPLETE_OK
 
 import sys
+
 if sys.platform == 'win32':
 	WINDOWS_MESSAGE = """It seems you are trying to run moulti on Microsoft Windows.
 Alas, as these lines are being written:
@@ -16,5 +17,6 @@ If you are still getting this message, feel free to report this issue.
 	print(WINDOWS_MESSAGE)
 	sys.exit(1)
 
-from .cli import main # pylint: disable=wrong-import-position; multiple import statements fail on Microsoft Windows
+from .cli import main  # pylint: disable=wrong-import-position; multiple import statements fail on Microsoft Windows
+
 assert bool(main) # main will be called by the console_scripts wrapper; this makes all linters happy.

@@ -1,15 +1,19 @@
 from typing import Any, Iterator, Sequence, cast
+
 from textual import on
 from textual.binding import Binding
 from textual.css.query import NoMatches
+from textual.dom import DOMNode
 from textual.geometry import Region
 from textual.reactive import Reactive
-from textual.dom import DOMNode
 from textual.widget import AwaitMount, AwaitRemove
+
 from moulti.search import TextSearch
-from .vertscroll import VertScroll
-from .abstractstep.tui import AbstractStep
+
 from .abstractquestion.tui import AbstractQuestion
+from .abstractstep.tui import AbstractStep
+from .vertscroll import VertScroll
+
 
 class StepContainer(VertScroll):
 	"""

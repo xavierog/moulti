@@ -1,10 +1,14 @@
-from _pytest.fixtures import FixtureRequest
-from os import getpid, environ
 from asyncio import create_subprocess_exec as async_exec
 from asyncio.subprocess import PIPE
+from os import environ, getpid
+
 import pytest
+from _pytest.fixtures import FixtureRequest
+
 from moulti.app import Moulti
+
 from .common import moulti_test
+
 assert moulti_test
 
 PASSWORD = 'The secret!'

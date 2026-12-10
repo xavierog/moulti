@@ -1,13 +1,16 @@
 import json
 from operator import attrgetter
 from typing import Any, Callable
+
 from rich.text import Text
 from textual.geometry import Region
 from textual.message import Message
 from textual.widget import Widget
 from textual.widgets import Static
+
 from moulti.clipboard import copy
 from moulti.search import MatchSpan, TextSearch
+
 
 class AbstractStep(Static):
 	"""

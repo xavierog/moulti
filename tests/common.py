@@ -1,11 +1,13 @@
 import os
+from collections.abc import Awaitable, Callable, Iterable
 from glob import glob
 from pathlib import Path
-from typing import Awaitable, Callable, Iterable
 from uuid import uuid4
+
 import pytest
 from _pytest.fixtures import FixtureRequest
 from textual.pilot import Pilot
+
 from moulti.app import Moulti
 
 TERMINAL_SIZE = (128, 36)

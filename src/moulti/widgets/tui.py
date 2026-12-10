@@ -7,6 +7,7 @@ All such widgets are expected to provide two modules (cli and tui) along with th
 - tui.MoultiWidgetClass: subclass of AbstractStep
 """
 from moulti.widgets import WIDGET_MODULES
+
 from .abstractstep.tui import AbstractStep
 
 Registry = dict[str, type[AbstractStep]]

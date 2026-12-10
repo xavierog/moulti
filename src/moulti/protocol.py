@@ -1,14 +1,15 @@
 import errno
+import json
 import os
+import pwd
 import re
 import sys
-import pwd
 import uuid
 from collections import deque
-from socket import socket as Socket, AF_UNIX, SOCK_STREAM
-from socket import recv_fds as socket_recv_fds, send_fds
-import json
 from json.decoder import JSONDecodeError
+from socket import AF_UNIX, SOCK_STREAM, send_fds
+from socket import recv_fds as socket_recv_fds
+from socket import socket as Socket
 from typing import Any, Callable
 
 Message = dict[str, Any]

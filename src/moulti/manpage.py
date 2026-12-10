@@ -1,12 +1,14 @@
 import re
-import sys
 import subprocess
+import sys
 from io import StringIO
 from os import environ, getpid
 from typing import Any, Generator
+
 from rich.text import Text
-from .pipeline import pipeline
+
 from .environ import env
+from .pipeline import pipeline
 
 ENCODING = env('MOULTI_MANPAGE_ENCODING') or 'utf-8'
 

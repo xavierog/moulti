@@ -1,4 +1,5 @@
 from .common import moulti_test
+
 assert moulti_test
 
 COMMAND = ['maximize.bash']

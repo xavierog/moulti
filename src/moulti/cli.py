@@ -1,21 +1,24 @@
 # ruff: noqa: E501 Line too long
+import json
 import os
 import sys
-import json
 from argparse import ArgumentParser, BooleanOptionalAction, _SubParsersAction
 from pathlib import Path
 from typing import Generator
+
 import argcomplete
+
 from . import __version__ as moulti_version
-from .client import current_instance, moulti_socket_path, send_to_moulti, send_to_moulti_and_handle_reply, pipeline
-from .environ import env, pint, float_str
-from .widgets.cli import add_cli_arguments
+from .client import current_instance, moulti_socket_path, pipeline, send_to_moulti, send_to_moulti_and_handle_reply
+from .environ import env, float_str, pint
 from .manpage import manpage_parse, manpage_run
+from .widgets.cli import add_cli_arguments
+
 
 def init(args: dict) -> None:
 	"""Start a new Moulti instance."""
 
-	from .app import main as init_moulti # pylint: disable=import-outside-toplevel
+	from .app import main as init_moulti  # pylint: disable=import-outside-toplevel
 	init_moulti(**args)
 
 def moulti_run_should_suffix_instance_name(args: dict) -> bool:
@@ -41,13 +44,13 @@ def run(args: dict) -> None:
 
 	# Handle --print-env:
 	if args['print_env']:
-		from .app import run_environment # pylint: disable=import-outside-toplevel
+		from .app import run_environment  # pylint: disable=import-outside-toplevel
 		environment_variables = run_environment(args['command'], moulti_socket_path(), False)
 		for name, value in environment_variables.items():
 			print(f'{name}={value}')
 		sys.exit(0)
 
-	from .app import main as init_moulti # pylint: disable=import-outside-toplevel
+	from .app import main as init_moulti  # pylint: disable=import-outside-toplevel
 	init_moulti(args['command'])
 
 def wait(verbose: bool = False, delay: int = 500, max_attempts: int = 0) -> None:
@@ -57,7 +60,7 @@ def wait(verbose: bool = False, delay: int = 500, max_attempts: int = 0) -> None
 		delay: number of milliseconds between two connection attempts
 		max_attempts: maximum number of attempts before giving up; 0 means "never give up"
 	"""
-	import time # pylint: disable=import-outside-toplevel
+	import time  # pylint: disable=import-outside-toplevel
 	connected = False
 	attempts = 0
 	while not connected:
@@ -98,11 +101,11 @@ def load(args: dict, read_size: int = 1024**2) -> None:
 	sys.exit(errors)
 
 def diff_parse(args: dict) -> None:
-	from .diff import diff_parse as real_diff_parse # pylint: disable=import-outside-toplevel
+	from .diff import diff_parse as real_diff_parse  # pylint: disable=import-outside-toplevel
 	real_diff_parse(args)
 
 def diff_run(args: dict) -> None:
-	from .diff import diff_run as real_diff_run # pylint: disable=import-outside-toplevel
+	from .diff import diff_run as real_diff_run  # pylint: disable=import-outside-toplevel
 	real_diff_run(args)
 
 def add_main_commands(subparsers: _SubParsersAction) -> None:

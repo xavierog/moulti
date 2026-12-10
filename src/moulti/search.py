@@ -1,5 +1,6 @@
 import re
 from collections import deque
+
 from rich.text import Text
 
 # Default value for endpos in re.Pattern.search():

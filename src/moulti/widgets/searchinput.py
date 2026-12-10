@@ -2,6 +2,7 @@ import re
 from collections import deque
 from dataclasses import dataclass
 from typing import Any
+
 from textual.app import ComposeResult
 from textual.binding import Binding
 from textual.containers import Horizontal
@@ -9,7 +10,9 @@ from textual.message import Message
 from textual.reactive import reactive
 from textual.validation import Function
 from textual.widgets import Input, Label, Static
+
 from moulti.search import TextSearch
+
 
 def regex_is_valid(regex: str) -> bool:
 	try:

@@ -1,4 +1,5 @@
-from .common import moulti_test, wait_script_start, wait_script_end
+from .common import moulti_test, wait_script_end, wait_script_start
+
 assert moulti_test
 
 def test_buttonquestion(moulti_test):

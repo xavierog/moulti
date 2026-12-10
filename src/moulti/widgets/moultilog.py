@@ -1,13 +1,16 @@
 from typing import Any, Iterable
-from typing_extensions import Self
+
 from rich.text import Text
 from textual.color import Color
-from textual.events import MouseScrollUp, Click
+from textual.events import Click, MouseScrollUp
 from textual.geometry import Region, Size, Spacing
 from textual.scroll_view import ScrollView
 from textual.strip import Strip
+from typing_extensions import Self
+
 from moulti.search import MatchSpan, TextSearch
 from moulti.widgets.mixin import ToLinesMixin
+
 
 class MoultiLog(ScrollView, ToLinesMixin, can_focus=True):
 	"""

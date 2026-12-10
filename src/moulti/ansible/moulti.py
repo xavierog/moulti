@@ -1,20 +1,23 @@
 from __future__ import annotations
+
 import os
-import sys
 import subprocess as sp
+import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Any, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
+
 # pylint: disable=import-error
-from ansible.errors import AnsiblePromptInterrupt # type: ignore
-from ansible.utils.color import parsecolor # type: ignore
-from ansible.utils.display import Display # type: ignore
+from ansible.errors import AnsiblePromptInterrupt  # type: ignore
+from ansible.utils.color import parsecolor  # type: ignore
+from ansible.utils.display import Display  # type: ignore
+
 try: # for Ansible 2.16
-	from ansible.utils.display import proxy_display # type: ignore
+	from ansible.utils.display import proxy_display  # type: ignore
 except ImportError: # for Ansible >= 2.17
 	proxy_display = Display._proxy # pylint: disable=protected-access
-from ansible.plugins.callback.default import CallbackModule as DefaultCallbackModule # type: ignore
-from ansible.utils.unsafe_proxy import wrap_var # type: ignore
+from ansible.plugins.callback.default import CallbackModule as DefaultCallbackModule  # type: ignore
+from ansible.utils.unsafe_proxy import wrap_var  # type: ignore
 
 if TYPE_CHECKING:
 	import collections.abc as c
@@ -325,7 +328,7 @@ class MoultiDisplay(Display):
 
 		if encrypt:
 			# Circular import because encrypt needs a display class
-			from ansible.utils.encrypt import do_encrypt # type: ignore # pylint: disable=import-outside-toplevel
+			from ansible.utils.encrypt import do_encrypt  # type: ignore # pylint: disable=import-outside-toplevel
 			result = do_encrypt(result, encrypt, salt_size=salt_size, salt=salt)
 		if unsafe:
 			result = wrap_var(result)

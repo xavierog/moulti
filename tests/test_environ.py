@@ -1,5 +1,6 @@
 from moulti.environ import env, enva, envd, pint
 
+
 def test_env(monkeypatch):
 	monkeypatch.delenv('NON_EXISTENT_ENV_VAR', False)
 	assert env('NON_EXISTENT_ENV_VAR', 'default') == 'default'

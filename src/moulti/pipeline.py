@@ -1,9 +1,11 @@
 import os
 import sys
+from queue import Queue
 from threading import Thread
 from typing import Any, Generator
-from queue import Queue
-from .protocol import moulti_connect, send_json_message, recv_json_message, MoultiConnectionClosedException, Message
+
+from .protocol import Message, MoultiConnectionClosedException, moulti_connect, recv_json_message, send_json_message
+
 
 def pipeline(messages: Generator, read_size: int = 1024**2) -> int:
 	"""

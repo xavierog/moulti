@@ -1,5 +1,6 @@
 from textual.containers import VerticalScroll
 
+
 class VertScroll(VerticalScroll):
 	"""
 	Variant of Textual's VerticalScroll container that bears the

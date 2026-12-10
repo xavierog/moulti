@@ -1,11 +1,13 @@
 """
 A simple "askpass" program for Moulti, compatible with ssh, Ansible and sudo.
 """
+import random
 import re
 import sys
-import random
+
 from .client import Socket, moulti_connect, send
 from .environ import env
+
 
 class NoAnswerException(Exception):
 	pass

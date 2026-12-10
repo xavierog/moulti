@@ -1,4 +1,5 @@
 from .common import moulti_test, moulti_test_steps
+
 assert moulti_test
 
 def test_progressbar(moulti_test):

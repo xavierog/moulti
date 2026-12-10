@@ -39,7 +39,7 @@ class ThrottledAppender:
 
 	def new_data(self, lines: Iterable[str|Text], max_cell_len: int, force: bool = False) -> None:
 		self.lines.extend(lines)
-		if max_cell_len > self.max_cell_len: # pylint: disable=consider-using-max-builtin
+		if max_cell_len > self.max_cell_len: # pylint: disable=consider-using-max-builtin # noqa: PLR1730
 			self.max_cell_len = max_cell_len
 		self.append(force)
 
@@ -364,7 +364,7 @@ class Step(CollapsibleStep):
 						break
 				current_cell_len += get_character_cell_size(char)
 			else:
-				if current_cell_len > max_cell_len: # pylint: disable=consider-using-max-builtin
+				if current_cell_len > max_cell_len: # pylint: disable=consider-using-max-builtin # noqa: PLR1730
 					max_cell_len = current_cell_len
 		return max_cell_len
 

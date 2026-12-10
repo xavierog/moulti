@@ -142,7 +142,7 @@ class MoultiLog(ScrollView, ToLinesMixin, can_focus=True):
 		event.stop()
 
 	def write_lines(self, lines: Iterable[str|Text|Strip], max_cell_len: int) -> Self:
-		if max_cell_len > self.max_width: # pylint: disable=consider-using-max-builtin
+		if max_cell_len > self.max_width: # pylint: disable=consider-using-max-builtin # noqa: PLR1730
 			self.max_width = max_cell_len
 		self.lines.extend(lines)
 

@@ -162,7 +162,7 @@ class MoultiRegexHighlighter(RegexHighlighter):
 	MESSAGE_OUT = r'(?P<messageout><=)'
 	MESSAGE = '(?:' + MESSAGE_IN + '|' + MESSAGE_OUT + ')'
 
-	base_style: str = "moulti."
+	base_style = "moulti."
 	highlights = [
 		RE_EXT_MODE + '^' + DATETIME + ' ',
 		' ' + SOCKET_FILENO + ': ',

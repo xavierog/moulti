@@ -104,11 +104,13 @@ def commands(title: str, header: str, diff: PatchSet) -> Generator:
 			# Green and pink colors with a 7.3 contrast ratio, assuming background color #004578:
 			stats = f'[#00FF66]+{hunk.added}[/][#FFD0EB]-{hunk.removed}[/]'
 			title = f' [yellow1]@@ {source} {target} @@[/] {stats} [gray]{hunk.section_header}[/]'
+			text = ''
 			if delta_lines:
 				hunk_first_line = hunk[0].diff_line_no
 				hunk_last_line = hunk[-1].diff_line_no
-				text = '\n'.join(delta_lines[hunk_first_line-1:hunk_last_line])
-			else:
+				if hunk_first_line is not None and hunk_last_line is not None:
+					text = '\n'.join(delta_lines[hunk_first_line-1:hunk_last_line])
+			if not text:
 				text = colorize_hunk(str(hunk), True)
 			yield step('step', title, text=text, bottom_text=' ', collapsed=False, max_height=0)
 

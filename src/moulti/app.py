@@ -733,7 +733,7 @@ class Moulti(App):
 				if message.get('progress') is not None:
 					progress_float = float(message['progress'])
 					progress_str = str(message['progress'])
-					if progress_str.startswith('+') or progress_str.startswith('-'):
+					if progress_str.startswith(('+', '-')):
 						calls.append((self.progress_bar.advance, progress_float))
 					else:
 						calls.append((setattr, self.progress_bar, 'progress', progress_float))

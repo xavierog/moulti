@@ -1,4 +1,3 @@
-# ruff: noqa: E501 Line too long
 import json
 import os
 import sys
@@ -225,7 +224,7 @@ def main() -> None:
 		else:
 			func(args)
 	except KeyboardInterrupt:
-		print('')
+		print()
 		sys.exit(1)
 
 if __name__ == '__main__':

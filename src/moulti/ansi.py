@@ -22,7 +22,7 @@ def dump_filters(app: TextualApp) -> str:
 	if not hasattr(app, '_filters'):
 		return 'App._filters no longer exists'
 	app_filters = getattr(app, '_filters')
-	return ', '.join((type(line_filter).__name__ for line_filter in app_filters))
+	return ', '.join(type(line_filter).__name__ for line_filter in app_filters)
 
 def replace_line_filter(app: TextualApp, filter_type: type[LineFilter], new_filter: LineFilter|None) -> bool:
 	if not hasattr(app, '_filters'):

@@ -93,7 +93,7 @@ class Beacon:
 		if monkeypatch is not None:
 			monkeypatch.setenv('MOULTI_TEST_BEACON', self._path)
 
-	def __exit__(self):
+	def __exit__(self, typ, exc, tb):
 		if not self._path:
 			return
 		for filepath in glob(f'{self._path}*'):

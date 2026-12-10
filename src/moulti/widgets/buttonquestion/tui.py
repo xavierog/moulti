@@ -52,10 +52,9 @@ class ButtonQuestion(AbstractQuestion):
 			self.buttons.append(Button(label, variant=classes, name=value, disabled=disabled))
 
 	def compose_question(self) -> ComposeResult:
-		with self.vertical:
-			# Initial layout: all buttons in a single row:
-			with Horizontal():
-				yield from self.buttons
+		# Initial layout: all buttons in a single row:
+		with self.vertical, Horizontal():
+			yield from self.buttons
 
 	def on_button_pressed(self, event: Button.Pressed) -> None:
 		answer = event.button.name
@@ -139,7 +138,7 @@ class ButtonQuestion(AbstractQuestion):
 
 		# Add extra Horizontal containers if needed:
 		if new_horizontal_count > current_horizontal_count:
-			new_horizontals = list(Horizontal() for _ in range(current_horizontal_count, new_horizontal_count))
+			new_horizontals = [Horizontal() for _ in range(current_horizontal_count, new_horizontal_count)]
 			horizontals.extend(new_horizontals)
 			self.vertical.mount_all(new_horizontals)
 

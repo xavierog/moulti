@@ -20,7 +20,8 @@ description = """\
 	arbitrary outputs inside visual, collapsible blocks called steps.\
 """
 readme = "README.md"
-license = { "file" = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 keywords = [
 	"ansible",
 	"cli",
@@ -39,7 +40,6 @@ classifiers = [
 	"Environment :: Console :: Curses",
 	"Intended Audience :: Developers",
 	"Intended Audience :: System Administrators",
-	"License :: OSI Approved :: MIT License",
 	"Operating System :: MacOS :: MacOS X",
 	"Operating System :: POSIX :: BSD :: FreeBSD",
 	"Operating System :: POSIX :: BSD :: NetBSD",

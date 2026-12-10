@@ -71,7 +71,7 @@ def wait(verbose: bool = False, delay: int = 500, max_attempts: int = 0) -> None
 		except Exception as exc:
 			if verbose:
 				print(f'Connection #{attempts} to {moulti_socket_path()}: {exc}')
-			if max_attempts > 0 and attempts == max_attempts:
+			if max_attempts > 0 and attempts == max_attempts: # pylint: disable=chained-comparison
 				print('Giving up.')
 				break
 			time.sleep(delay / 1000.0)

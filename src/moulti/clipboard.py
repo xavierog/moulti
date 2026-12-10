@@ -1,5 +1,5 @@
-from pyperclip import PyperclipException
-from pyperclip import copy as pyperclip_copy  # type: ignore
+from pyperclip import PyperclipException  # type: ignore
+from pyperclip import copy as pyperclip_copy
 from textual.app import App
 
 from .environ import env

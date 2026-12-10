@@ -16,9 +16,9 @@ jobs:
           pkg_add python py3-pip bash git
         run: |
           set -e
-          python3.12 --version
+          python3.14 --version
           pip --version
-          python3.12 -m venv .venv
+          python3.14 -m venv .venv
           . .venv/bin/activate
           pip install --upgrade pip
           pip install -e .[bsd-ci]

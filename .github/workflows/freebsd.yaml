@@ -13,15 +13,15 @@ jobs:
       with:
         usesh: true
         prepare: |
-          pkg install -y python311 py311-pip bash git
+          pkg install -y python312 py312-pip py312-maturin bash git
         run: |
           set -e
-          python3.11 --version
+          python3.12 --version
           pip --version
-          python3.11 -m venv .venv
+          python3.12 -m venv .venv
           . .venv/bin/activate
           pip install --upgrade pip
-          pip install -e .[bsd-ci]
+          pip install --no-build-isolation -e .[bsd-ci]
           # no ruff, no ruff check
           mypy src/moulti
           pylint src/moulti

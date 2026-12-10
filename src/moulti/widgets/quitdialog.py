@@ -5,6 +5,7 @@ from textual.message import Message
 from textual.screen import ModalScreen
 from textual.widgets import Button, Label
 
+
 class QuitDialog(ModalScreen):
 	"""
 	Modal dialog asking the user whether they actually want to quit Moulti,

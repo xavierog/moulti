@@ -1,23 +1,27 @@
 import errno
 import os
 import selectors
-from queue import Queue, Empty
+from queue import Empty, Queue
 from stat import S_ISREG
 from time import monotonic_ns
 from typing import Any, Callable, Iterable, Sequence
+
+from rich.ansi import re_ansi
+from rich.cells import get_character_cell_size
+from rich.text import Text
 from textual import work
 from textual.app import ComposeResult
 from textual.strip import Strip
 from textual.worker import get_current_worker
-from rich.ansi import re_ansi
-from rich.text import Text
-from rich.cells import get_character_cell_size
+
 from moulti.helpers import ANSI_ESCAPE_SEQUENCE_BYTES, ANSI_RESET_SEQUENCES_BYTES, TAB_SPACES_BYTES, clean_selector
-from moulti.thread_name import thread_name, set_thread_name
 from moulti.search import TextSearch
-from . import MOULTI_PASS_DEFAULT_READ_SIZE
-from ..collapsiblestep.tui import CollapsibleStep, SEARCH_SUBWIDGETS
+from moulti.thread_name import set_thread_name, thread_name
+
+from ..collapsiblestep.tui import SEARCH_SUBWIDGETS, CollapsibleStep
 from ..moultilog import MoultiLog
+from . import MOULTI_PASS_DEFAULT_READ_SIZE
+
 
 class ThrottledAppender:
 	"""

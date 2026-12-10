@@ -4,9 +4,11 @@ Provide everything to deal with ANSI themes in Textual applications.
 import re
 from os import environ
 from types import ModuleType
+
 from rich import terminal_theme
 from textual.app import App as TextualApp
 from textual.filter import ANSIToTruecolor, LineFilter
+
 from .environ import env
 
 TerminalTheme = terminal_theme.TerminalTheme

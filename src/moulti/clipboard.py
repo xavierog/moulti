@@ -1,6 +1,7 @@
-from textual.app import App
-from pyperclip import copy as pyperclip_copy # type: ignore
 from pyperclip import PyperclipException
+from pyperclip import copy as pyperclip_copy  # type: ignore
+from textual.app import App
+
 from .environ import env
 
 COPY_POLICY = env('MOULTI_CLIPBOARD_COPY')

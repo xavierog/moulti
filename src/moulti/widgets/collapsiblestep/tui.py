@@ -1,10 +1,13 @@
 from typing import Any
-from typing_extensions import Self
+
 from textual.app import ComposeResult
 from textual.events import Click
 from textual.widget import Widget
-from textual.widgets import Static, Collapsible
+from textual.widgets import Collapsible, Static
+from typing_extensions import Self
+
 from moulti.search import TextSearch
+
 from ..abstractstep.tui import AbstractStep
 
 SEARCH_RESET = 0

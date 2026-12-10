@@ -2,7 +2,9 @@
 This file provides a helper that lets all Moulti widgets declare their CLI arguments.
 """
 from argparse import _SubParsersAction
+
 from moulti.widgets import WIDGET_MODULES
+
 
 def add_cli_arguments(subparsers: _SubParsersAction) -> None:
 	for module_name in WIDGET_MODULES:

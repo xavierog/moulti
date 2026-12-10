@@ -1,5 +1,7 @@
 from moulti.search import TextSearch
+
 from ..abstractstep.tui import AbstractStep
+
 
 class Divider(AbstractStep, can_focus=True):
 	"""

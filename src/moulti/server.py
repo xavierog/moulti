@@ -1,13 +1,27 @@
 import os
-from selectors import DefaultSelector, EVENT_READ, EVENT_WRITE
+from queue import Empty, Queue
+from selectors import EVENT_READ, EVENT_WRITE, DefaultSelector
 from socket import socket as Socket
-from queue import Queue, Empty
 from typing import Callable
+
 from .helpers import abridge_dict, clean_selector
-from .protocol import MoultiTLVReader, MoultiTLVWriter
-from .protocol import MoultiProtocolException, MoultiConnectionClosedException
-from .protocol import clean_socket, current_instance, data_to_message, moulti_socket_path, FDs, from_printable
-from .protocol import getraddr, LogCallback, Message, message_to_data, moulti_listen
+from .protocol import (
+	FDs,
+	LogCallback,
+	Message,
+	MoultiConnectionClosedException,
+	MoultiProtocolException,
+	MoultiTLVReader,
+	MoultiTLVWriter,
+	clean_socket,
+	current_instance,
+	data_to_message,
+	from_printable,
+	getraddr,
+	message_to_data,
+	moulti_listen,
+	moulti_socket_path,
+)
 
 LoopCallback = Callable[[], bool]
 MessageCallback = Callable[[Socket, str, Message, FDs], None]

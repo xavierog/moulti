@@ -1,5 +1,6 @@
 from moulti.widgets.step.tui import Step
 
+
 def test_bytes_to_lines():
 	# No data at all, no lines:
 	assert Step.bytes_to_lines(b'') == ([], -1, b'', b'')

@@ -3,13 +3,21 @@ High-level functions relevant to implement Moulti clients.
 """
 import sys
 from typing import Any, cast
+
 # Some of the names provided by this module come straight from the pipeline and protocol modules:
 # ruff: noqa: F401 imported but unused
 # pylint: disable=W0611 unused-import
 from .pipeline import pipeline
-from .protocol import Message, Socket
-from .protocol import moulti_connect, recv_json_message, send_json_message, send_to_moulti
-from .protocol import moulti_socket_path, current_instance
+from .protocol import (
+	Message,
+	Socket,
+	current_instance,
+	moulti_connect,
+	moulti_socket_path,
+	recv_json_message,
+	send_json_message,
+	send_to_moulti,
+)
 
 Args = dict[str, Any]
 

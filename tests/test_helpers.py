@@ -1,5 +1,6 @@
 from moulti.helpers import abridge_dict, abridge_string
 
+
 def test_abridge_string():
 	assert abridge_string('too small, not abridged') == 'too small, not abridged'
 	assert abridge_string('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', 40) == 'ABCDEFGHIJKL...Zabcdefghij...z0123456789'

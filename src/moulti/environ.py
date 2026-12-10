@@ -1,10 +1,10 @@
 """
 Provide everything to get settings from environment variables.
 """
+from argparse import ArgumentTypeError
 from os import environ
 from os.path import isfile
-from typing import Any, Type, TypeAlias, Callable, Iterable
-from argparse import ArgumentTypeError
+from typing import Any, Callable, Iterable, Type, TypeAlias
 
 AcceptableType: TypeAlias = Type|Callable[[str], Any]
 AcceptableTypes: TypeAlias = Iterable[AcceptableType]

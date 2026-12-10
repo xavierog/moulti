@@ -1,4 +1,5 @@
-from .common import Beacon, moulti_test, moulti_test_steps, wait_script, wait_script_start, wait_script_end
+from .common import Beacon, moulti_test, moulti_test_steps, wait_script, wait_script_end, wait_script_start
+
 assert moulti_test
 
 def test_programmatic_scrolling(moulti_test):

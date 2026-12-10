@@ -1,11 +1,13 @@
 from typing import Any
+
 from textual.app import ComposeResult
-from textual.events import Resize
 from textual.containers import Horizontal
+from textual.events import Resize
 from textual.reactive import Reactive
 from textual.widgets import Button, Static
-from ..abstractquestion.tui import AbstractQuestion
+
 from .. import MoultiWidgetInvalidPropertyException
+from ..abstractquestion.tui import AbstractQuestion
 
 DEFAULT_BUTTONS = [
 	['yes', 'success', 'Yes'],

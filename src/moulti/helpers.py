@@ -1,7 +1,9 @@
 import os
 from selectors import BaseSelector
 from typing import Any
+
 from .environ import env, pint
+
 
 def abridge_string(value: str, threshold: int = 100, sep: str = '...') -> str:
 	"""

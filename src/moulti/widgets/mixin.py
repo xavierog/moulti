@@ -1,9 +1,12 @@
 from typing import Any, Generator
+
 from rich.console import Console
 from rich.style import Style
 from rich.text import Text
 from textual.strip import Strip
+
 from moulti.helpers import ANSI_ESCAPE_SEQUENCE_STR
+
 
 class ToLinesMixin:
 	def str_to_text(self, string: str) -> Text:

@@ -1,7 +1,8 @@
 from textual.app import ComposeResult
-from textual.events import Key, Click
+from textual.events import Click, Key
 from textual.screen import ModalScreen
 from textual.widgets import Label
+
 
 class HelpScreen(ModalScreen):
 	"""

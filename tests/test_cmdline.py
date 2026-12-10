@@ -1,5 +1,7 @@
 import pytest
+
 from moulti.cli import adjust_cli_args, first_non_option_argument, inject_double_dash_before_command
+
 
 def test_first_non_option_argument():
 	assert first_non_option_argument(['--foo', '-b']) is None

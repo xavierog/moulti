@@ -1,8 +1,11 @@
 from typing import Any
+
 from textual.app import ComposeResult
 from textual.widgets import Button
+
 from ..buttonquestion.tui import ButtonQuestion
 from ..inputquestion.tui import InputQuestion
+
 
 class Question(ButtonQuestion, InputQuestion):
 	"""

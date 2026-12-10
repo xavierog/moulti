@@ -1,4 +1,5 @@
 from .common import moulti_test
+
 assert moulti_test
 
 def do_test(moulti_test, monkeypatch, value, extra_args = None):

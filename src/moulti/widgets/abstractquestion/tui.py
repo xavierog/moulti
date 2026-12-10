@@ -1,11 +1,15 @@
 from typing import Any
+
 from textual import work
 from textual.app import ComposeResult
 from textual.message import Message
 from textual.widget import Widget
 from textual.widgets import Static
+
 from moulti.search import TextSearch
+
 from ..collapsiblestep.tui import CollapsibleStep
+
 
 class AbstractQuestion(CollapsibleStep):
 	"""

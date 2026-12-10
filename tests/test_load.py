@@ -1,9 +1,12 @@
 from filecmp import cmpfiles
+from os import getpid, listdir
 from pathlib import Path
-from os import listdir, getpid
 from tempfile import TemporaryDirectory
+
 from moulti.app import Moulti
+
 from .common import moulti_test, wait_script
+
 assert moulti_test
 
 LOAD_DIR = 'tests/data/social-preview'

@@ -1,5 +1,7 @@
 from time import sleep
+
 from .common import Beacon, moulti_test, wait_script_start
+
 assert moulti_test
 
 def moulti_test_child_beacon(moulti_test, monkeypatch, expectation):

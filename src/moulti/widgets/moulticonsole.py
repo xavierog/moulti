@@ -1,11 +1,13 @@
 from typing import Any
-from typing_extensions import Self
+
 from rich.highlighter import Highlighter, RegexHighlighter, ReprHighlighter
 from rich.text import Text
 from rich.theme import Theme
 from textual.app import ComposeResult
-from textual.events import MouseScrollUp, Click
+from textual.events import Click, MouseScrollUp
 from textual.widgets import Label, Log, Static
+from typing_extensions import Self
+
 from moulti.clipboard import copy
 from moulti.widgets.mixin import ToLinesMixin
 

@@ -1,50 +1,51 @@
-import os
-import sys
-import json
-import time
 import asyncio
 import datetime
+import json
+import os
 import selectors
 import subprocess
+import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from queue import Queue
-from typing import Any, Callable, Iterator, cast
-from socket import socket as Socket
 from shutil import which
-from time import time_ns, localtime, strftime
-from threading import get_ident, Lock
+from socket import socket as Socket
+from threading import Lock, get_ident
+from time import localtime, strftime, time_ns
+from typing import Any, Callable, Iterator, cast
+
 from rich.markup import MarkupError, escape
 from rich.text import Text
-from textual import work
 from textual import __version__ as TEXTUAL_VERSION
+from textual import work
 from textual.app import App, ComposeResult
 from textual.binding import Binding
 from textual.css.query import NoMatches
 from textual.dom import BadIdentifier
 from textual.reactive import reactive
 from textual.widgets import Label, ProgressBar
-from textual.worker import get_current_worker, NoActiveWorker
+from textual.worker import NoActiveWorker, get_current_worker
+
 from . import __version__ as MOULTI_VERSION
 from .ansi import AnsiThemePolicy, dump_filters
-from .environ import env, envd, spint, existing_filepath
+from .environ import env, envd, existing_filepath, spint
 from .helpers import call_all, clean_selector
-from .search import TextSearch, MatchSpan
+from .search import MatchSpan, TextSearch
 from .security import MoultiSecurityPolicy
-from .server import Message, FDs, MoultiServer, current_instance
+from .server import FDs, Message, MoultiServer, current_instance
 from .themes import MOULTI_THEMES
-from .thread_name import thread_name, KEEP_THREAD_NAME
+from .thread_name import KEEP_THREAD_NAME, thread_name
 from .widgets import MoultiWidgetException
-from .widgets.tui import MoultiWidgets
-from .widgets.footer import Footer
-from .widgets.stepcontainer import StepContainer
 from .widgets.abstractstep.tui import AbstractStep
 from .widgets.collapsiblestep.tui import CollapsibleStep
-from .widgets.step.tui import Step
+from .widgets.footer import Footer
+from .widgets.helpscreen import HelpScreen
 from .widgets.moulticonsole import MoultiConsole
 from .widgets.quitdialog import QuitDialog
 from .widgets.searchinput import SearchInput, SearchInputWidget
-from .widgets.helpscreen import HelpScreen
-
+from .widgets.step.tui import Step
+from .widgets.stepcontainer import StepContainer
+from .widgets.tui import MoultiWidgets
 
 MOULTI_RUN_OUTPUT_STEP_ID = 'moulti_run_output'
 
@@ -87,7 +88,7 @@ def run_environment(command: list[str], socket_path: str, copy: bool = True) -> 
 
 	if (ansible_policy := env('MOULTI_ANSIBLE', 'default')) != 'no':
 		if ansible_policy == 'force' or (is_ansible(command) and env('ANSIBLE_STDOUT_CALLBACK') is None):
-			from . import ansible # pylint: disable=import-outside-toplevel
+			from . import ansible  # pylint: disable=import-outside-toplevel
 			if ansible_callback_paths := env('ANSIBLE_CALLBACK_PLUGINS', ''):
 				ansible_callback_paths += ':'
 			ansible_callback_paths += ansible.__path__[0]

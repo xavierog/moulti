@@ -1,4 +1,5 @@
-from typing import Any, Iterator, Sequence, cast
+from collections.abc import Iterator, Sequence
+from typing import Any, cast
 
 from textual import on
 from textual.binding import Binding

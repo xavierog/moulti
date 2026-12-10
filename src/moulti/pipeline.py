@@ -1,8 +1,9 @@
 import os
 import sys
+from collections.abc import Generator
 from queue import Queue
 from threading import Thread
-from typing import Any, Generator
+from typing import Any
 
 from .protocol import Message, MoultiConnectionClosedException, moulti_connect, recv_json_message, send_json_message
 

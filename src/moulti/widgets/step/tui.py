@@ -1,10 +1,11 @@
 import errno
 import os
 import selectors
+from collections.abc import Callable, Iterable, Sequence
 from queue import Empty, Queue
 from stat import S_ISREG
 from time import monotonic_ns
-from typing import Any, Callable, Iterable, Sequence
+from typing import Any
 
 from rich.ansi import re_ansi
 from rich.cells import get_character_cell_size

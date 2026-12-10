@@ -3,8 +3,8 @@ import json
 import os
 import sys
 from argparse import ArgumentParser, BooleanOptionalAction, _SubParsersAction
+from collections.abc import Generator
 from pathlib import Path
-from typing import Generator
 
 import argcomplete
 

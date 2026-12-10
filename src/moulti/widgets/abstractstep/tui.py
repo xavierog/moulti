@@ -1,6 +1,7 @@
 import json
+from collections.abc import Callable
 from operator import attrgetter
-from typing import Any, Callable
+from typing import Any
 
 from rich.text import Text
 from textual.geometry import Region

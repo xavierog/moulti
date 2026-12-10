@@ -171,7 +171,7 @@ def parse_preamble(preamble_data: bytes) -> tuple[str, int]:
 	return data_type, data_length
 
 def read_fixed_amount_from_socket(socket: Socket, amount: int) -> bytes:
-	data = bytes()
+	data = b''
 	while amount > 0:
 		new_data = socket.recv(amount)
 		if not new_data:
@@ -300,10 +300,10 @@ class MoultiTLVReader:
 		self.file_descriptors: FDs = []
 
 		self.recv_preamble_done = False
-		self.preamble_data = bytes()
+		self.preamble_data = b''
 		self.data_type = ''
 		self.data_length = 0
-		self.data_value = bytes()
+		self.data_value = b''
 
 	def log(self, line: str) -> None:
 		if self.log_callback:

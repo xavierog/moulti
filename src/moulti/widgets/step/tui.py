@@ -3,7 +3,7 @@ import os
 import selectors
 from collections.abc import Callable, Iterable, Sequence
 from queue import Empty, Queue
-from stat import S_ISREG
+from stat import S_ISCHR, S_ISREG
 from time import monotonic_ns
 from typing import Any
 
@@ -206,9 +206,13 @@ class Step(CollapsibleStep):
 			# On Linux, epoll() does not support regular files and returns EPERM (register() raises an exception).
 			# On macOS, it is possible to watch read events for a regular file... but that induces problems when the
 			# file is (and remains) empty, because no events are generated.
-			# In the end, it is simpler to NOT watch regular files:
-			if S_ISREG(os.fstat(file_descriptor).st_mode):
+			# Same for character special device files on FreeBSD 15.
+			# In the end, it is simpler to NOT watch some file types:
+			st_mode = os.fstat(file_descriptor).st_mode
+			if S_ISREG(st_mode):
 				raise OSError('attempt to watch read events for a regular file')
+			if S_ISCHR(st_mode):
+				raise OSError('attempt to watch read events for a character special device file')
 			selector.register(file_descriptor, selectors.EVENT_READ)
 			return lambda: bool(selector.select(0.5))
 		except Exception:

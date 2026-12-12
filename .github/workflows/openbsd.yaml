@@ -13,7 +13,7 @@ jobs:
       with:
         usesh: true
         prepare: |
-          pkg_add python py3-pip bash git
+          pkg_add python py3-pip rust bash git
         run: |
           set -e
           python3.14 --version

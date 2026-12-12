@@ -11,6 +11,7 @@ Although Moulti's Python packages, modules and functions are obviously available
 ### Fixed
 
 - Ansible callback plugin: fix compatibility with Mitogen
+- Fix `moulti pass foo < /dev/null` on FreeBSD 15
 
 ## [1.34.1] - 2025-08-09
 

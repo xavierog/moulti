@@ -11,6 +11,7 @@ jobs:
     - name: FreeBSD
       uses: vmactions/freebsd-vm@v1
       with:
+        release: "15.1"
         usesh: true
         prepare: |
           pkg install -y python312 py312-pip py312-sqlite3 rust bash git

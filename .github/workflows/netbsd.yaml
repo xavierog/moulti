@@ -17,6 +17,7 @@ jobs:
           export PKG_PATH
           /usr/sbin/pkg_add py314-pip
           /usr/sbin/pkg_add git-base
+          /usr/sbin/pkg_add rust
         run: |
           set -e
           python3.14 --version

@@ -27,6 +27,8 @@ jobs:
       with:
         python-version: ${{matrix.python-version}}
         cache: pip
+    # uutils are blazingly fast at breaking `nl -v -7`
+    - run: sudo apt remove -y --purge --allow-remove-essential coreutils-from-uutils || true
     - run: pip install -e .[ci]
     - run: ruff check src/moulti
     - run: mypy src/moulti

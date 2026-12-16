@@ -11,6 +11,7 @@ jobs:
     - name: OpenBSD
       uses: vmactions/openbsd-vm@v1
       with:
+        release: "8"
         usesh: true
         prepare: |
           pkg_add python py3-pip rust bash git

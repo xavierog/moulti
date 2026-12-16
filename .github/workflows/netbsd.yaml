@@ -11,6 +11,7 @@ jobs:
     - name: NetBSD
       uses: vmactions/netbsd-vm@v1
       with:
+        release: "11"
         usesh: true
         prepare: |
           PKG_PATH="http://cdn.NetBSD.org/pub/pkgsrc/packages/NetBSD/$(uname -p)/$(uname -r|cut -f '1 2' -d.|cut -f 1 -d_)/All"

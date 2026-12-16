@@ -7,7 +7,7 @@ jobs:
   freebsdchecks:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: FreeBSD
       uses: vmactions/freebsd-vm@v1
       with:
